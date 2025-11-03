@@ -1,0 +1,68 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:background="#FFFFFF">
+
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#FFFFFF"
+        app:title="Instagram"
+        app:titleTextColor="#000000" />
+
+    <!-- Story RecyclerView -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/storyCard"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_below="@id/toolbar"
+        android:layout_margin="8dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="2dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvStory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="8dp" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- Feed RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPost"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/storyCard"
+        android:layout_above="@id/fabAddPost"
+        android:padding="4dp" />
+
+    <!-- Tombol Tambah Post (FAB bulat, biru cerah, di tengah bawah) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddPost"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="Tambah Post"
+        app:srcCompat="@drawable/ic_add"
+        android:tint="#FFFFFF"
+        app:backgroundTint="#03A9F4"
+        android:elevation="8dp"
+        app:maxImageSize="36dp"
+        android:scaleType="centerInside" />
+
+    <!-- Dummy ImageView disembunyikan -->
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:srcCompat="@tools:sample/avatars" />
+
+</RelativeLayout>
